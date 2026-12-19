@@ -1,0 +1,112 @@
+/* MessageList Styles */
+
+.messages-container {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.message-container {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+  max-width: 80%;
+}
+
+.sender-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #666;
+  font-style: italic;
+  margin-bottom: 4px;
+}
+
+.message-item {
+  background: linear-gradient(45deg, var(--pastel-pink), var(--pastel-purple));
+  border-radius: 20px 20px 20px 8px;
+  padding: 12px 18px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.message-item.own {
+  align-self: flex-end;
+  border-radius: 20px 20px 8px 20px;
+  background: linear-gradient(45deg, var(--accent-pink), var(--accent-blue));
+  color: white;
+}
+
+.message-item.system {
+  align-self: center;
+  background: linear-gradient(45deg, var(--soft-yellow), #ffd54f);
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-style: italic;
+  color: #555;
+}
+
+.message-content {
+  line-height: 1.4;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.message-item.own .message-content {
+  word-wrap: break-word;
+}
+
+.message-time {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  align-self: flex-end;
+  margin-top: 4px;
+}
+
+/* Scrollbar styling */
+.messages-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, var(--accent-pink), var(--accent-purple));
+  border-radius: 10px;
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover {
+  opacity: 0.8;
+}

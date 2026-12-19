@@ -1,0 +1,226 @@
+/* AuthScreen Styles */
+
+.auth-container {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 100%;
+  z-index: 10;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  margin: 20px;
+}
+
+.auth-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, var(--accent-pink), var(--accent-purple), var(--accent-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+  font-family: 'Comic Penguins', 'Comic Sans MS', cursive, sans-serif;
+  font-weight: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #ff6b9d;
+}
+
+.auth-subtitle {
+  color: #555;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  font-style: italic;
+  font-family: 'Comic Penguins', 'Comic Sans MS', cursive, sans-serif;
+  font-weight: 500;
+}
+
+.user-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.btn {
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 5px;
+  font-family: 'Comic Penguins', 'Comic Sans MS', cursive, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, var(--accent-pink), var(--accent-purple));
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
+}
+
+.btn-primary.selected {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.5);
+  animation: btn-pulse 1s ease-in-out infinite alternate;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.5);
+  color: #333;
+  border: 2px solid #e0e0e0;
+  backdrop-filter: blur(5px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateY(-2px);
+}
+
+.btn-secondary.selected {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 4px rgba(106, 166, 232, 0.5);
+  animation: btn-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes btn-pulse {
+  from { transform: scale(1.05); }
+  to { transform: scale(1.08); }
+}
+
+.enter-btn {
+  width: 100%;
+  font-family: 'Comic Penguins', 'Comic Sans MS', cursive, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff !important;
+  background: linear-gradient(45deg, var(--accent-pink), var(--accent-purple)) !important;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.enter-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, var(--accent-pink), var(--accent-purple));
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.enter-btn:focus {
+  outline: 2px solid #ff6b9d;
+  outline-offset: 2px;
+  z-index: 10;
+}
+
+/* Hide the code display for cleaner UI */
+.code-display {
+  display: none;
+}
+
+/* Override .btn-primary and .enter-btn from App.css to ensure visibility */
+.btn-primary,
+.enter-btn {
+  color: #ffffff !important;
+  background: linear-gradient(45deg, var(--accent-pink), var(--accent-purple)) !important;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: 'Comic Penguins', 'Comic Sans MS', cursive, sans-serif !important;
+  border-radius: 12px !important;
+  padding: 14px 30px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4) !important;
+}
+
+.btn-primary:hover,
+.enter-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6) !important;
+}
+
+.input-container {
+  margin-bottom: 20px;
+}
+
+.input-label {
+  display: block;
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-family: 'Comic Penguins', 'Comic Sans MS', cursive, sans-serif;
+  text-align: center;
+}
+
+.code-input {
+  width: 100%;
+  max-width: 300px;
+  padding: 16px 20px;
+  font-size: 1.6rem;
+  text-align: center;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-family: 'Courier New', monospace;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3em;
+  background: rgba(255, 255, 255, 0.9);
+  outline: none;
+}
+
+.code-input:focus {
+  border-color: var(--accent-pink);
+  box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.3);
+}
+
+.code-input::placeholder {
+  color: #ccc;
+  letter-spacing: 0.2em;
+}
+
+.error-message {
+  color: #ff6b9d;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  font-family: 'Comic Penguins', 'Comic Sans MS', cursive, sans-serif;
+  font-weight: 500;
+  text-align: center;
+}
